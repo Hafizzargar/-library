@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Sign Up (Tablet) — Study Library Seat Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d664009e8e2911c0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-booked': '#14532D',
+        'status-booked-bg': '#DCFCE7',
+        'status-partly': '#713F12',
+        'status-partly-bg': '#FEF9C3',
+        'status-empty': '#374151',
+        'status-empty-bg': '#F3F4F6',
+        'status-expiring': '#9A3412',
+        'status-expiring-bg': '#FFEDD5',
+        'status-overdue': '#991B1B',
+        'status-overdue-bg': '#FEE2E2',
+        'light-primary': '#0D3721',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#264E36',
+        'light-on-primary-container': '#D6F5DF',
+        'light-secondary': '#8D4F00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEE2',
+        'light-on-secondary-container': '#6C3B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#F8FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F1',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E6',
+        'light-on-surface': '#191C1B',
+        'light-on-surface-variant': '#414942',
+        'light-outline': '#6E756F',
+        'light-outline-variant': '#C1C8C0',
+        'dark-primary': '#A5D1B1',
+        'dark-on-primary': '#0E3821',
+        'dark-primary-container': '#264E36',
+        'dark-on-primary-container': '#CEFCDA',
+        'dark-secondary': '#FFB877',
+        'dark-on-secondary': '#4B2700',
+        'dark-secondary-container': '#6C3B00',
+        'dark-on-secondary-container': '#FFDCC0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-surface': '#111413',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-on-surface': '#E1E3E0',
+        'dark-on-surface-variant': '#C1C8C0',
+        'dark-outline': '#8B938B',
+        'dark-outline-variant': '#414942',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Open Sans"', 'sans-serif'],
+        'label': ['"Open Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Open+Sans:wght@400;600&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <main class="min-h-screen flex items-center justify-center p-xl">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col gap-lg">
+      <header class="flex items-center gap-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg9Zqm7OR-6W2cka04uJsR3hU4AF_eO0dr2zZABI96vRo99wPXe_MylbFsZaBkvMXRsT-YxIriywS2_rqU4dl_aAuKu7-BH6f29EQjWrVAqgK2NhAWYVtj96-u4aHgo_L2UYqrjhU-ReTLWgStebytHXGnzO9Ky-YkGuZbEUVuDBdVCYAqHf2II0zeCAIvTqO1L0ROHiGPzTaexgdSn4CMd2EhJmBj8Fmrs20_r9jOnTfryGy0" alt="Study Library Seat Manager logo" class="w-11 h-11 rounded object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="a9b8bbbec1c355ba===../../images/library_logo.jpg">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Study Library Seat Manager</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Seat allocations, time slots &amp; fee receipts</p>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-2 gap-xs bg-light-surface-container-low p-xs rounded" role="tablist">
+        <button id="tab-signin" type="button" onclick="switchAuthTab(&#39;signin&#39;)" class="py-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer"><span data-design-text-token="label-lg">Sign in</span></button>
+        <button id="tab-signup" type="button" onclick="switchAuthTab(&#39;signup&#39;)" class="py-sm rounded-sm text-light-on-surface-variant font-label text-label-lg cursor-pointer"><span data-design-text-token="label-lg">Create account</span></button>
+      </div>
+
+      <section id="panel-signin" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Signing in as</span>
+          <div class="flex items-center gap-xs bg-light-surface-container-low p-xs rounded">
+            <button id="role-owner" type="button" onclick="setRole(&#39;owner&#39;)" class="px-md py-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm cursor-pointer"><span data-design-text-token="label-sm">Owner</span></button>
+            <button id="role-staff" type="button" onclick="setRole(&#39;staff&#39;)" class="px-md py-xs rounded-sm text-light-on-surface-variant font-label text-label-sm cursor-pointer"><span data-design-text-token="label-sm">Staff</span></button>
+          </div>
+        </div>
+        <div class="flex items-center gap-md border-b border-light-outline-variant pb-sm">
+          <button id="method-email" type="button" onclick="setMethod(&#39;email&#39;)" class="font-label text-label-sm text-light-primary border-b-2 border-light-primary pb-xs cursor-pointer"><span data-design-text-token="label-sm">Email &amp; password</span></button>
+          <button id="method-otp" type="button" onclick="setMethod(&#39;otp&#39;)" class="font-label text-label-sm text-light-on-surface-variant pb-xs cursor-pointer"><span data-design-text-token="label-sm">Phone OTP</span></button>
+        </div>
+        <div id="signin-email-fields" class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Email address</span>
+            <input type="email" value="rajesh@sankalpstudy.in" class="w-full px-md py-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Password</span>
+            <input type="password" value="••••••••••••" class="w-full px-md py-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-md">
+          </label>
+        </div>
+        <div id="signin-otp-fields" class="hidden flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Mobile number</span>
+            <input type="tel" value="+91 98200 11223" class="w-full px-md py-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">6-digit OTP</span>
+            <input type="text" placeholder="482910" class="w-full px-md py-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md">
+          </label>
+        </div>
+        <button type="button" onclick="showToast(&#39;Signed in to Seat Map&#39;)" class="w-full py-md rounded bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer"><span data-design-text-token="label-lg">Sign in to Seat Map</span></button>
+      </section>
+
+      <section id="panel-signup" class="hidden flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Library name</span>
+          <input type="text" placeholder="Sankalp Study Hall" class="w-full px-md py-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Owner name</span>
+          <input type="text" placeholder="Rajesh Kulkarni" class="w-full px-md py-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Email &amp; Phone</span>
+          <input type="email" placeholder="owner@sankalpstudy.in" class="w-full px-md py-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Create password</span>
+          <input type="password" placeholder="Minimum 8 characters" class="w-full px-md py-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-md">
+        </label>
+        <button type="button" onclick="showToast(&#39;Library account created&#39;)" class="w-full py-md rounded bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer"><span data-design-text-token="label-lg">Create library account</span></button>
+      </section>
+    </div>
+  </main>
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed top-4 right-4 z-50 bg-light-primary text-light-on-primary px-md py-sm rounded-md shadow-sm font-body text-body-sm"></div>
+  <script>
+    function switchAuthTab(tab) {
+      const s = tab === 'signin';
+      document.getElementById('panel-signin').classList.toggle('hidden', !s);
+      document.getElementById('panel-signup').classList.toggle('hidden', s);
+      document.getElementById('tab-signin').className = s ? 'py-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer' : 'py-sm rounded-sm text-light-on-surface-variant font-label text-label-lg cursor-pointer';
+      document.getElementById('tab-signup').className = !s ? 'py-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer' : 'py-sm rounded-sm text-light-on-surface-variant font-label text-label-lg cursor-pointer';
+    }
+    function setRole(r) {
+      const o = r === 'owner';
+      document.getElementById('role-owner').className = o ? 'px-md py-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm cursor-pointer' : 'px-md py-xs rounded-sm text-light-on-surface-variant font-label text-label-sm cursor-pointer';
+      document.getElementById('role-staff').className = !o ? 'px-md py-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm cursor-pointer' : 'px-md py-xs rounded-sm text-light-on-surface-variant font-label text-label-sm cursor-pointer';
+    }
+    function setMethod(m) {
+      const e = m === 'email';
+      document.getElementById('signin-email-fields').classList.toggle('hidden', !e);
+      document.getElementById('signin-otp-fields').classList.toggle('hidden', e);
+      document.getElementById('method-email').className = e ? 'font-label text-label-sm text-light-primary border-b-2 border-light-primary pb-xs cursor-pointer' : 'font-label text-label-sm text-light-on-surface-variant pb-xs cursor-pointer';
+      document.getElementById('method-otp').className = !e ? 'font-label text-label-sm text-light-primary border-b-2 border-light-primary pb-xs cursor-pointer' : 'font-label text-label-sm text-light-on-surface-variant pb-xs cursor-pointer';
+    }
+    function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 2400); }
+  </script>
+
+
+</body></html>

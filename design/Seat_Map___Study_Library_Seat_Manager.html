@@ -1,0 +1,891 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seat Map — Study Library Seat Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d664009e8e2911c0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-booked': '#14532D',
+        'status-booked-bg': '#DCFCE7',
+        'status-partly': '#713F12',
+        'status-partly-bg': '#FEF9C3',
+        'status-empty': '#374151',
+        'status-empty-bg': '#F3F4F6',
+        'status-expiring': '#9A3412',
+        'status-expiring-bg': '#FFEDD5',
+        'status-overdue': '#991B1B',
+        'status-overdue-bg': '#FEE2E2',
+        'light-primary': '#0D3721',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#264E36',
+        'light-on-primary-container': '#D6F5DF',
+        'light-secondary': '#8D4F00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEE2',
+        'light-on-secondary-container': '#6C3B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#F8FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F1',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E6',
+        'light-on-surface': '#191C1B',
+        'light-on-surface-variant': '#414942',
+        'light-outline': '#6E756F',
+        'light-outline-variant': '#C1C8C0',
+        'dark-primary': '#A5D1B1',
+        'dark-on-primary': '#0E3821',
+        'dark-primary-container': '#264E36',
+        'dark-on-primary-container': '#CEFCDA',
+        'dark-secondary': '#FFB877',
+        'dark-on-secondary': '#4B2700',
+        'dark-secondary-container': '#6C3B00',
+        'dark-on-secondary-container': '#FFDCC0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-surface': '#111413',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-on-surface': '#E1E3E0',
+        'dark-on-surface-variant': '#C1C8C0',
+        'dark-outline': '#8B938B',
+        'dark-outline-variant': '#414942',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Open Sans"', 'sans-serif'],
+        'label': ['"Open Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Open+Sans:wght@400;600&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Left Navigation Rail -->
+    <aside class="w-full lg:w-56 shrink-0 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between">
+      <div class="p-lg flex flex-col gap-xl">
+        <!-- Brand -->
+        <div class="flex items-center gap-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg9Zqm7OR-6W2cka04uJsR3hU4AF_eO0dr2zZABI96vRo99wPXe_MylbFsZaBkvMXRsT-YxIriywS2_rqU4dl_aAuKu7-BH6f29EQjWrVAqgK2NhAWYVtj96-u4aHgo_L2UYqrjhU-ReTLWgStebytHXGnzO9Ky-YkGuZbEUVuDBdVCYAqHf2II0zeCAIvTqO1L0ROHiGPzTaexgdSn4CMd2EhJmBj8Fmrs20_r9jOnTfryGy0" alt="Sankalp Study Hall logo" class="w-10 h-10 rounded object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="a9b8bbbec1c355ba===../../images/library_logo.jpg">
+          <div class="min-w-0">
+            <p class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Sankalp Study Hall</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Seat Manager</p>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex lg:flex-col gap-xs overflow-x-auto">
+          <a href="#seat-map" class="flex items-center gap-md px-md py-sm rounded bg-light-primary text-light-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Seat Map</span>
+          </a>
+          <a href="#students" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Students</span>
+          </a>
+          <a href="#slots" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Slots &amp; Seats</span>
+          </a>
+          <a href="#payments" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Payments</span>
+          </a>
+          <a id="nav-payment-settings" href="#payment-settings" class="flex items-center justify-between gap-sm px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Payment Settings</span>
+            </span>
+          </a>
+          <a href="#library-profile" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Library Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Role Switcher & Room Info -->
+      <div class="p-lg border-t border-light-outline-variant flex flex-col gap-md">
+        <div class="bg-light-surface-container-low rounded p-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Active role</span>
+            <span id="role-badge" class="px-sm py-xs rounded-full bg-status-booked-bg text-status-booked font-label text-label-sm" data-design-text-token="label-sm">Owner</span>
+          </div>
+          <div class="grid grid-cols-2 gap-xs pt-xs">
+            <button id="btn-role-owner" type="button" onclick="setRole(&#39;owner&#39;)" class="px-sm py-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Owner</span>
+            </button>
+            <button id="btn-role-staff" type="button" onclick="setRole(&#39;staff&#39;)" class="px-sm py-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm cursor-pointer transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Staff</span>
+            </button>
+          </div>
+        </div>
+        <p id="role-hint" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          Full access: UPI settings, hidden logs &amp; seat setup.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-xl py-lg flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Seat Map</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Sankalp Study Hall · FC Road, Pune · +91 98200 11223 · Sat, 5 Dec 2026
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-md">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openQuickActionToast(&#39;Student registration &amp; seat allocation flow ready&#39;)" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Allocate seat</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content + Right Inspector Split -->
+      <div class="flex-1 flex flex-col xl:flex-row min-w-0">
+        <!-- Left/Center: Summary Cards + Filters + Seat Grid -->
+        <div class="flex-1 min-w-0 p-xl flex flex-col gap-xl">
+          <!-- 6 Summary Cards -->
+          <section aria-label="Seat summary metrics" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-md">
+            <!-- Total seats -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex flex-col gap-xs">
+              <header class="flex items-center justify-between gap-xs">
+                <h2 class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total seats</h2>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">chair</span>
+              </header>
+              <p id="kpi-total" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">24</p>
+            </article>
+
+            <!-- Occupied -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex flex-col gap-xs">
+              <header class="flex items-center justify-between gap-xs">
+                <h2 class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Occupied</h2>
+                <span class="w-2.5 h-2.5 rounded-full bg-status-booked" aria-hidden="true"></span>
+              </header>
+              <p id="kpi-occupied" class="font-headline text-headline-lg text-status-booked tabular-nums" data-design-text-token="headline-lg">9</p>
+            </article>
+
+            <!-- Partly free -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex flex-col gap-xs">
+              <header class="flex items-center justify-between gap-xs">
+                <h2 class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Partly free</h2>
+                <span class="w-2.5 h-2.5 rounded-full bg-status-partly" aria-hidden="true"></span>
+              </header>
+              <p id="kpi-partly" class="font-headline text-headline-lg text-status-partly tabular-nums" data-design-text-token="headline-lg">7</p>
+            </article>
+
+            <!-- Empty -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex flex-col gap-xs">
+              <header class="flex items-center justify-between gap-xs">
+                <h2 class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Empty</h2>
+                <span class="w-2.5 h-2.5 rounded-full bg-status-empty" aria-hidden="true"></span>
+              </header>
+              <p id="kpi-empty" class="font-headline text-headline-lg text-status-empty tabular-nums" data-design-text-token="headline-lg">3</p>
+            </article>
+
+            <!-- Expiring this week -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex flex-col gap-xs">
+              <header class="flex items-center justify-between gap-xs">
+                <h2 class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Expiring (7d)</h2>
+                <span class="w-2.5 h-2.5 rounded-full bg-status-expiring" aria-hidden="true"></span>
+              </header>
+              <p id="kpi-expiring" class="font-headline text-headline-lg text-status-expiring tabular-nums" data-design-text-token="headline-lg">3</p>
+            </article>
+
+            <!-- Pending money -->
+            <article id="kpi-pending-card" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex flex-col gap-xs">
+              <header class="flex items-center justify-between gap-xs">
+                <h2 class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Pending money</h2>
+                <span class="w-2.5 h-2.5 rounded-full bg-status-overdue" aria-hidden="true"></span>
+              </header>
+              <p id="kpi-pending" class="font-headline text-headline-lg text-status-overdue tabular-nums" data-design-text-token="headline-lg">₹4,600</p>
+            </article>
+          </section>
+
+          <!-- Search & Filter Bar -->
+          <section aria-label="Search and seat filters" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-md items-end">
+              <!-- Search -->
+              <div class="md:col-span-5">
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Search student, phone, or seat</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                    <input id="search-input" type="search" oninput="applyFilters()" placeholder="Name, 10-digit phone, or S-04..." class="w-full pl-10 pr-md py-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  </div>
+                </label>
+              </div>
+
+              <!-- Show seats empty at [time] -->
+              <div class="md:col-span-3">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Show seats empty at</span>
+                  <select id="filter-time" onchange="applyFilters()" class="w-full px-md py-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value>Any time</option>
+                    <option value="07:00">7:00 AM (Morning)</option>
+                    <option value="11:00">11:00 AM (Day)</option>
+                    <option value="15:00">3:00 PM (Day)</option>
+                    <option value="18:00">6:00 PM (Evening)</option>
+                    <option value="23:00">11:00 PM (Night)</option>
+                  </select>
+                </label>
+              </div>
+
+              <!-- Show seats empty for [slot] -->
+              <div class="md:col-span-4">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Show seats empty for slot</span>
+                  <select id="filter-slot" onchange="applyFilters()" class="w-full px-md py-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value>All slots</option>
+                    <option value="morning">Morning (6 AM–10 AM)</option>
+                    <option value="day">Day (10 AM–5 PM)</option>
+                    <option value="evening">Evening (5 PM–10 PM)</option>
+                    <option value="fulltime">Full Time (6 AM–10 PM)</option>
+                    <option value="night">Night (10 PM–5 AM)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <!-- Interactive Status Legend Pills -->
+            <div class="flex flex-wrap items-center justify-between gap-md pt-sm border-t border-light-outline-variant">
+              <div class="flex flex-wrap items-center gap-sm" role="group" aria-label="Filter by seat status">
+                <button type="button" onclick="setStatusFilter(&#39;all&#39;)" data-status-pill="all" class="px-md py-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">All (24)</span>
+                </button>
+                <button type="button" onclick="setStatusFilter(&#39;booked&#39;)" data-status-pill="booked" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-status-booked-bg text-status-booked font-label text-label-sm cursor-pointer transition-colors duration-state-change">
+                  <span class="w-2 h-2 rounded-full bg-status-booked" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">Fully booked</span>
+                </button>
+                <button type="button" onclick="setStatusFilter(&#39;partly&#39;)" data-status-pill="partly" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-status-partly-bg text-status-partly font-label text-label-sm cursor-pointer transition-colors duration-state-change">
+                  <span class="w-2 h-2 rounded-full bg-status-partly" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">Partly booked</span>
+                </button>
+                <button type="button" onclick="setStatusFilter(&#39;empty&#39;)" data-status-pill="empty" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-status-empty-bg text-status-empty font-label text-label-sm cursor-pointer transition-colors duration-state-change">
+                  <span class="w-2 h-2 rounded-full bg-status-empty" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">Empty</span>
+                </button>
+                <button type="button" onclick="setStatusFilter(&#39;expiring&#39;)" data-status-pill="expiring" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-status-expiring-bg text-status-expiring font-label text-label-sm cursor-pointer transition-colors duration-state-change">
+                  <span class="w-2 h-2 rounded-full bg-status-expiring" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">Expiring in 7d</span>
+                </button>
+                <button type="button" onclick="setStatusFilter(&#39;overdue&#39;)" data-status-pill="overdue" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-status-overdue-bg text-status-overdue font-label text-label-sm cursor-pointer transition-colors duration-state-change">
+                  <span class="w-2 h-2 rounded-full bg-status-overdue" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">Expired / unpaid</span>
+                </button>
+              </div>
+              <button id="btn-reset-filters" type="button" onclick="resetFilters()" class="hidden font-label text-label-sm text-light-primary hover:underline cursor-pointer">
+                <span data-design-text-token="label-sm">Reset filters</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Seat Grid -->
+          <section aria-label="Seat grid" class="flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">All seats</h2>
+              <p id="grid-count-label" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Showing 24 of 24 seats</p>
+            </div>
+
+            <div id="seat-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-6 gap-md">
+              <!-- Populated by inline script -->
+            </div>
+
+            <div id="empty-filter-state" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-xl text-center">
+              <p class="font-title text-title-md text-light-on-surface mb-xs" data-design-text-token="title-md">No seats match these filters</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant mb-md" data-design-text-token="body-sm">Try clearing the search query or selecting a different time slot.</p>
+              <button type="button" onclick="resetFilters()" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer">
+                <span data-design-text-token="label-lg">Show all seats</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Seat Timeline Inspector -->
+        <aside aria-label="Seat timeline inspector" class="w-full xl:w-96 shrink-0 bg-light-surface-container-lowest border-t xl:border-t-0 xl:border-l border-light-outline-variant p-xl flex flex-col gap-lg">
+          <div id="inspector-content" class="flex flex-col gap-lg">
+            <!-- Populated dynamically when a seat is clicked -->
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Inline feedback banner -->
+  <div id="action-toast" role="status" aria-live="polite" class="hidden fixed top-4 right-6 z-50 bg-light-primary text-light-on-primary px-lg py-sm rounded-md shadow-sm flex items-center gap-sm">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+    <span id="action-toast-text" class="font-body text-body-md" data-design-text-token="body-md">Action recorded</span>
+  </div>
+
+  <script>
+    const SLOTS = [
+      { id: 'morning', name: 'Morning', range: '6:00 AM–10:00 AM', startMin: 360, endMin: 600, price: 800 },
+      { id: 'day', name: 'Day', range: '10:00 AM–5:00 PM', startMin: 600, endMin: 1020, price: 1400 },
+      { id: 'evening', name: 'Evening', range: '5:00 PM–10:00 PM', startMin: 1020, endMin: 1320, price: 1000 },
+      { id: 'night', name: 'Night', range: '10:00 PM–5:00 AM', startMin: 1320, endMin: 1740, price: 900 }
+    ];
+
+    // 24 realistic seats matching the 6 KPI cards:
+    // 9 booked (green), 7 partly (yellow), 3 empty (grey), 3 expiring (orange), 2 overdue/unpaid (red) = 24 total
+    const SEATS = [
+      {
+        id: 'S-01', label: 'AC · Window', status: 'booked',
+        bookings: [
+          { slotId: 'fulltime', slotName: 'Full Time', range: '6:00 AM–10:00 PM', student: 'Ananya Sharma', phone: '9820114422', plan: 'Quarterly', expiry: '14 Feb 2027', paid: true, due: 0 },
+          { slotId: 'night', slotName: 'Night', range: '10:00 PM–5:00 AM', student: 'Karan Mehta', phone: '9819223344', plan: 'Monthly', expiry: '28 Dec 2026', paid: true, due: 0 }
+        ],
+        history: [
+          { student: 'Priya Nair', slot: 'Day (10 AM–5 PM)', dates: '01 Sep–30 Nov 2026' }
+        ]
+      },
+      {
+        id: 'S-02', label: 'AC · Window', status: 'booked',
+        bookings: [
+          { slotId: 'fulltime', slotName: 'Full Time', range: '6:00 AM–10:00 PM', student: 'Rohan Deshmukh', phone: '9765441122', plan: 'Yearly', expiry: '10 Oct 2027', paid: true, due: 0 }
+        ],
+        history: [
+          { student: 'Vikram Joshi', slot: 'Morning (6 AM–10 AM)', dates: '15 Jul–14 Oct 2026' }
+        ]
+      },
+      {
+        id: 'S-03', label: 'AC', status: 'expiring',
+        bookings: [
+          { slotId: 'day', slotName: 'Day', range: '10:00 AM–5:00 PM', student: 'Sneha Kulkarni', phone: '9822334455', plan: 'Monthly', expiry: '09 Dec 2026', paid: true, due: 0, expiringSoon: true },
+          { slotId: 'evening', slotName: 'Evening', range: '5:00 PM–10:00 PM', student: 'Aditya Rao', phone: '9890112233', plan: 'Monthly', expiry: '22 Dec 2026', paid: true, due: 0 }
+        ],
+        history: [
+          { student: 'Neha Gupta', slot: 'Day (10 AM–5 PM)', dates: '01 Aug–31 Oct 2026' }
+        ]
+      },
+      {
+        id: 'S-04', label: 'AC · Cabin', status: 'partly',
+        bookings: [
+          { slotId: 'day', slotName: 'Day', range: '10:00 AM–5:00 PM', student: 'Ravi Verma', phone: '9811223304', plan: 'Monthly', expiry: '24 Dec 2026', paid: true, due: 0 }
+        ],
+        history: [
+          { student: 'Siddharth Jain', slot: 'Evening (5 PM–10 PM)', dates: '01 Oct–30 Nov 2026' },
+          { student: 'Meera Iyer', slot: 'Morning (6 AM–10 AM)', dates: '10 Aug–09 Nov 2026' }
+        ]
+      },
+      {
+        id: 'S-05', label: 'Cabin', status: 'overdue',
+        bookings: [
+          { slotId: 'fulltime', slotName: 'Full Time', range: '6:00 AM–10:00 PM', student: 'Arjun Malhotra', phone: '9871002299', plan: 'Monthly', expiry: '02 Dec 2026', paid: false, due: 2600 }
+        ],
+        history: []
+      },
+      {
+        id: 'S-06', label: 'Cabin', status: 'partly',
+        bookings: [
+          { slotId: 'morning', slotName: 'Morning', range: '6:00 AM–10:00 AM', student: 'Divya Menon', phone: '9845001188', plan: 'Quarterly', expiry: '19 Jan 2027', paid: true, due: 0 },
+          { slotId: 'evening', slotName: 'Evening', range: '5:00 PM–10:00 PM', student: 'Farhan Ali', phone: '9833445566', plan: 'Monthly', expiry: '27 Dec 2026', paid: true, due: 0 }
+        ],
+        history: []
+      },
+      {
+        id: 'S-07', label: 'Window', status: 'booked',
+        bookings: [
+          { slotId: 'fulltime', slotName: 'Full Time', range: '6:00 AM–10:00 PM', student: 'Pooja Bansal', phone: '9810998877', plan: 'Half-Yearly', expiry: '15 Mar 2027', paid: true, due: 0 }
+        ],
+        history: []
+      },
+      {
+        id: 'S-08', label: 'Window', status: 'empty',
+        bookings: [],
+        history: [
+          { student: 'Nikhil Kapoor', slot: 'Full Time (6 AM–10 PM)', dates: '01 Sep–30 Nov 2026' }
+        ]
+      },
+      {
+        id: 'S-09', label: 'AC', status: 'partly',
+        bookings: [
+          { slotId: 'day', slotName: 'Day', range: '10:00 AM–5:00 PM', student: 'Tanvi Saxena', phone: '9911223344', plan: 'Monthly', expiry: '21 Dec 2026', paid: true, due: 0 }
+        ],
+        history: []
+      },
+      {
+        id: 'S-10', label: 'AC', status: 'booked',
+        bookings: [
+          { slotId: 'morning', slotName: 'Morning', range: '6:00 AM–10:00 AM', student: 'Harsh Vardhan', phone: '9829001122', plan: 'Monthly', expiry: '29 Dec 2026', paid: true, due: 0 },
+          { slotId: 'day', slotName: 'Day', range: '10:00 AM–5:00 PM', student: 'Ishita Roy', phone: '9830112233', plan: 'Quarterly', expiry: '05 Feb 2027', paid: true, due: 0 },
+          { slotId: 'evening', slotName: 'Evening', range: '5:00 PM–10:00 PM', student: 'Manish Tiwari', phone: '9839223344', plan: 'Monthly', expiry: '20 Dec 2026', paid: true, due: 0 }
+        ],
+        history: []
+      },
+      {
+        id: 'S-11', label: 'AC · Cabin', status: 'expiring',
+        bookings: [
+          { slotId: 'fulltime', slotName: 'Full Time', range: '6:00 AM–10:00 PM', student: 'Kavita Choudhary', phone: '9826112233', plan: 'Monthly', expiry: '10 Dec 2026', paid: true, due: 0, expiringSoon: true }
+        ],
+        history: []
+      },
+      {
+        id: 'S-12', label: 'Cabin', status: 'overdue',
+        bookings: [
+          { slotId: 'day', slotName: 'Day', range: '10:00 AM–5:00 PM', student: 'Deepak Mishra', phone: '9755443322', plan: 'Monthly', expiry: '18 Dec 2026', paid: false, due: 2000 }
+        ],
+        history: []
+      },
+      {
+        id: 'S-13', label: 'Window', status: 'booked',
+        bookings: [
+          { slotId: 'fulltime', slotName: 'Full Time', range: '6:00 AM–10:00 PM', student: 'Aarti Deshpande', phone: '9823445566', plan: 'Yearly', expiry: '01 Nov 2027', paid: true, due: 0 }
+        ],
+        history: []
+      },
+      {
+        id: 'S-14', label: 'Window', status: 'partly',
+        bookings: [
+          { slotId: 'evening', slotName: 'Evening', range: '5:00 PM–10:00 PM', student: 'Saurabh Garg', phone: '9818223344', plan: 'Monthly', expiry: '26 Dec 2026', paid: true, due: 0 },
+          { slotId: 'night', slotName: 'Night', range: '10:00 PM–5:00 AM', student: 'Imran Khan', phone: '9811776655', plan: 'Monthly', expiry: '30 Dec 2026', paid: true, due: 0 }
+        ],
+        history: []
+      },
+      {
+        id: 'S-15', label: 'AC', status: 'empty',
+        bookings: [],
+        history: []
+      },
+      {
+        id: 'S-16', label: 'AC', status: 'booked',
+        bookings: [
+          { slotId: 'fulltime', slotName: 'Full Time', range: '6:00 AM–10:00 PM', student: 'Nandini Bose', phone: '9831445566', plan: 'Quarterly', expiry: '20 Jan 2027', paid: true, due: 0 }
+        ],
+        history: []
+      },
+      {
+        id: 'S-17', label: '', status: 'partly',
+        bookings: [
+          { slotId: 'morning', slotName: 'Morning', range: '6:00 AM–10:00 AM', student: 'Yashwant Patil', phone: '9822990011', plan: 'Monthly', expiry: '23 Dec 2026', paid: true, due: 0 }
+        ],
+        history: []
+      },
+      {
+        id: 'S-18', label: '', status: 'booked',
+        bookings: [
+          { slotId: 'fulltime', slotName: 'Full Time', range: '6:00 AM–10:00 PM', student: 'Shruti Agarwal', phone: '9828112233', plan: 'Half-Yearly', expiry: '11 Apr 2027', paid: true, due: 0 }
+        ],
+        history: []
+      },
+      {
+        id: 'S-19', label: 'Cabin', status: 'expiring',
+        bookings: [
+          { slotId: 'night', slotName: 'Night', range: '10:00 PM–5:00 AM', student: 'Pranav Nair', phone: '9847001122', plan: 'Monthly', expiry: '11 Dec 2026', paid: true, due: 0, expiringSoon: true }
+        ],
+        history: []
+      },
+      {
+        id: 'S-20', label: 'Cabin', status: 'booked',
+        bookings: [
+          { slotId: 'morning', slotName: 'Morning', range: '6:00 AM–10:00 AM', student: 'Ritu Sharma', phone: '9812334455', plan: 'Monthly', expiry: '25 Dec 2026', paid: true, due: 0 },
+          { slotId: 'day', slotName: 'Day', range: '10:00 AM–5:00 PM', student: 'Gaurav Sinha', phone: '9814556677', plan: 'Monthly', expiry: '28 Dec 2026', paid: true, due: 0 },
+          { slotId: 'evening', slotName: 'Evening', range: '5:00 PM–10:00 PM', student: 'Komal Yadav', phone: '9815667788', plan: 'Monthly', expiry: '19 Dec 2026', paid: true, due: 0 }
+        ],
+        history: []
+      },
+      {
+        id: 'S-21', label: 'Window', status: 'partly',
+        bookings: [
+          { slotId: 'day', slotName: 'Day', range: '10:00 AM–5:00 PM', student: 'Abhishek Verma', phone: '9816778899', plan: 'Quarterly', expiry: '02 Feb 2027', paid: true, due: 0 }
+        ],
+        history: []
+      },
+      {
+        id: 'S-22', label: '', status: 'empty',
+        bookings: [],
+        history: []
+      },
+      {
+        id: 'S-23', label: 'AC', status: 'booked',
+        bookings: [
+          { slotId: 'fulltime', slotName: 'Full Time', range: '6:00 AM–10:00 PM', student: 'Pallavi Deshmukh', phone: '9820991100', plan: 'Monthly', expiry: '29 Dec 2026', paid: true, due: 0 }
+        ],
+        history: []
+      },
+      {
+        id: 'S-24', label: 'AC · Cabin', status: 'partly',
+        bookings: [
+          { slotId: 'morning', slotName: 'Morning', range: '6:00 AM–10:00 AM', student: 'Tarun Bhatia', phone: '9810443322', plan: 'Monthly', expiry: '22 Dec 2026', paid: true, due: 0 },
+          { slotId: 'night', slotName: 'Night', range: '10:00 PM–5:00 AM', student: 'Vivek Shetty', phone: '9845221100', plan: 'Monthly', expiry: '31 Dec 2026', paid: true, due: 0 }
+        ],
+        history: []
+      }
+    ];
+
+    let selectedSeatId = 'S-04';
+    let activeStatusFilter = 'all';
+    let activeRole = 'owner';
+
+    const STATUS_STYLES = {
+      booked:   { bg: 'bg-status-booked-bg',   text: 'text-status-booked',   dot: 'bg-status-booked',   label: 'Fully booked' },
+      partly:   { bg: 'bg-status-partly-bg',   text: 'text-status-partly',   dot: 'bg-status-partly',   label: 'Partly booked' },
+      empty:    { bg: 'bg-status-empty-bg',    text: 'text-status-empty',    dot: 'bg-status-empty',    label: 'Empty' },
+      expiring: { bg: 'bg-status-expiring-bg', text: 'text-status-expiring', dot: 'bg-status-expiring', label: 'Expiring in 7d' },
+      overdue:  { bg: 'bg-status-overdue-bg',  text: 'text-status-overdue',  dot: 'bg-status-overdue',  label: 'Expired / unpaid' }
+    };
+
+    function isSlotOccupiedOnSeat(seat, slotId) {
+      const hasFullTime = seat.bookings.some(b => b.slotId === 'fulltime');
+      if (slotId === 'fulltime') {
+        return seat.bookings.some(b => b.slotId === 'morning' || b.slotId === 'day' || b.slotId === 'evening' || b.slotId === 'fulltime');
+      }
+      if (hasFullTime && (slotId === 'morning' || slotId === 'day' || slotId === 'evening')) {
+        return true;
+      }
+      return seat.bookings.some(b => b.slotId === slotId);
+    }
+
+    function isSeatEmptyAtTime(seat, timeStr) {
+      if (!timeStr) return true;
+      const [hh, mm] = timeStr.split(':').map(Number);
+      let min = hh * 60 + mm;
+      if (hh < 5) min += 1440; // post-midnight
+      for (const b of seat.bookings) {
+        if (b.slotId === 'fulltime' && min >= 360 && min < 1320) return false;
+        const slot = SLOTS.find(s => s.id === b.slotId);
+        if (slot && min >= slot.startMin && min < slot.endMin) return false;
+      }
+      return true;
+    }
+
+    function getSeatSummaryLine(seat) {
+      if (seat.status === 'empty') return 'Available';
+      if (seat.status === 'overdue') {
+        const due = seat.bookings.reduce((acc, b) => acc + (b.due || 0), 0);
+        return due > 0 ? 'Due ₹' + due.toLocaleString('en-IN') : 'Expired';
+      }
+      if (seat.status === 'expiring') return 'Exp. in 7d';
+      if (seat.bookings.some(b => b.slotId === 'fulltime')) return 'Full Time';
+      const count = seat.bookings.length;
+      return count + '/4 slots';
+    }
+
+    function renderGrid(filteredSeats) {
+      const grid = document.getElementById('seat-grid');
+      const emptyState = document.getElementById('empty-filter-state');
+      const countLabel = document.getElementById('grid-count-label');
+      countLabel.textContent = `Showing ${filteredSeats.length} of ${SEATS.length} seats`;
+
+      if (filteredSeats.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filteredSeats.map(seat => {
+        const st = STATUS_STYLES[seat.status];
+        const isSelected = seat.id === selectedSeatId;
+        const ringClass = isSelected ? 'ring-2 ring-light-primary border-light-primary' : 'border-light-outline-variant hover:ring-2 hover:ring-light-primary';
+        const slotKeys = ['morning', 'day', 'evening', 'night'];
+        const bars = slotKeys.map(k => {
+          const used = isSlotOccupiedOnSeat(seat, k);
+          return `<span class="h-1.5 flex-1 rounded-full ${used ? st.dot : 'bg-light-outline-variant opacity-50'}"></span>`;
+        }).join('');
+
+        return `
+          <div
+            role="button"
+            tabindex="0"
+            onclick="selectSeat('${seat.id}')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSeat('${seat.id}');}"
+            data-component-id="seat-tile-${seat.status}"
+            data-component-type="card"
+            data-component-variant="${seat.status}"
+            class="${st.bg} border ${ringClass} rounded p-md flex flex-col justify-between gap-sm cursor-pointer transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <div class="flex items-center justify-between gap-xs min-w-0">
+              <span class="font-mono text-mono-md ${st.text} tabular-nums shrink-0" data-design-text-token="mono-md">${seat.id}</span>
+              ${seat.label ? `<span class="font-label text-label-sm ${st.text} min-w-0 truncate" data-design-text-token="label-sm">${seat.label.split(' · ')[0]}</span>` : ''}
+            </div>
+            <p class="font-body text-body-sm ${st.text}" data-design-text-token="body-sm">${getSeatSummaryLine(seat)}</p>
+            <div class="flex items-center gap-xs pt-xs" aria-hidden="true">${bars}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderInspector() {
+      const seat = SEATS.find(s => s.id === selectedSeatId) || SEATS[0];
+      const st = STATUS_STYLES[seat.status];
+      const container = document.getElementById('inspector-content');
+
+      const hasFullTime = seat.bookings.some(b => b.slotId === 'fulltime');
+      let timelineRows = '';
+
+      if (hasFullTime) {
+        const ft = seat.bookings.find(b => b.slotId === 'fulltime');
+        const nightBooking = seat.bookings.find(b => b.slotId === 'night');
+        timelineRows += renderBookingCard(ft, seat.id);
+        timelineRows += nightBooking ? renderBookingCard(nightBooking, seat.id) : renderEmptySlotRow(SLOTS[3], seat.id);
+      } else {
+        timelineRows = SLOTS.map(slot => {
+          const booking = seat.bookings.find(b => b.slotId === slot.id);
+          return booking ? renderBookingCard(booking, seat.id) : renderEmptySlotRow(slot, seat.id);
+        }).join('');
+      }
+
+      const historyHtml = seat.history.length > 0
+        ? seat.history.map(h => `
+            <li class="flex items-center justify-between gap-sm py-xs border-b border-light-outline-variant last:border-b-0">
+              <div>
+                <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">${h.student}</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">${h.slot}</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">${h.dates}</span>
+            </li>
+          `).join('')
+        : `<p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">No previous allocations recorded.</p>`;
+
+      container.innerHTML = `
+        <header class="flex items-start justify-between gap-md pb-md border-b border-light-outline-variant">
+          <div>
+            <div class="flex items-center gap-sm">
+              <h2 class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">${seat.id}</h2>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full ${st.bg} ${st.text}">
+                <span class="w-2 h-2 rounded-full ${st.dot}" aria-hidden="true"></span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">${st.label}</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-xs" data-design-text-token="body-sm">${seat.label || 'Standard desk'} · Daily slot timeline</p>
+          </div>
+        </header>
+
+        <section class="flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Time slots</h3>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6 AM – 5 AM</span>
+          </div>
+          <div class="flex flex-col gap-md">
+            ${timelineRows}
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-sm pt-md border-t border-light-outline-variant">
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Allocation history</h3>
+          <ul class="flex flex-col">
+            ${historyHtml}
+          </ul>
+        </section>
+      `;
+    }
+
+    function renderBookingCard(b, seatId) {
+      const badgeClass = !b.paid
+        ? 'bg-status-overdue-bg text-status-overdue'
+        : b.expiringSoon
+          ? 'bg-status-expiring-bg text-status-expiring'
+          : 'bg-status-booked-bg text-status-booked';
+      const badgeText = !b.paid ? `Due ₹${b.due.toLocaleString('en-IN')}` : b.expiringSoon ? 'Expiring' : 'Paid';
+
+      return `
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-md flex flex-col gap-sm">
+          <header class="flex items-start justify-between gap-sm">
+            <div>
+              <h4 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${b.student}</h4>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">${b.range} · ${b.slotName}</p>
+            </div>
+            <span class="px-sm py-xs rounded-full ${badgeClass} font-label text-label-sm shrink-0" data-design-text-token="label-sm">${badgeText}</span>
+          </header>
+          <div class="flex items-center justify-between gap-sm font-body text-body-sm text-light-on-surface-variant">
+            <span data-design-text-token="body-sm">${b.plan} · Exp ${b.expiry}</span>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">${b.phone}</span>
+          </div>
+          <footer class="flex flex-wrap items-center gap-xs pt-sm border-t border-light-outline-variant">
+            <button type="button" onclick="openQuickActionToast('Change slot opened for ${b.student} (${seatId})')" class="px-sm py-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Change slot</span>
+            </button>
+            <button type="button" onclick="openQuickActionToast('Change seat opened for ${b.student}')" class="px-sm py-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Change seat</span>
+            </button>
+            <button type="button" onclick="openQuickActionToast('${!b.paid ? 'Mark as paid' : 'Renew plan'} opened for ${b.student}')" class="px-sm py-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container cursor-pointer transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">${!b.paid ? 'Mark paid' : 'Renew'}</span>
+            </button>
+          </footer>
+        </article>
+      `;
+    }
+
+    function renderEmptySlotRow(slot, seatId) {
+      return `
+        <div class="bg-light-surface-container-lowest border border-dashed border-light-outline-variant rounded-md p-md flex items-center justify-between gap-sm">
+          <div>
+            <p class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">${slot.range}</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${slot.name} · Empty (₹${slot.price}/mo)</p>
+          </div>
+          <button type="button" onclick="openQuickActionToast('Allocate ${slot.name} slot on ${seatId}')" class="px-md py-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container cursor-pointer transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">+ Allocate</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function selectSeat(seatId) {
+      selectedSeatId = seatId;
+      applyFilters();
+      renderInspector();
+    }
+
+    function setStatusFilter(status) {
+      activeStatusFilter = status;
+      document.querySelectorAll('[data-status-pill]').forEach(btn => {
+        const pill = btn.getAttribute('data-status-pill');
+        if (pill === 'all') {
+          btn.className = status === 'all'
+            ? 'px-md py-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer transition-colors duration-state-change'
+            : 'px-md py-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm cursor-pointer transition-colors duration-state-change';
+        } else {
+          btn.style.outline = pill === status ? '2px solid #0D3721' : 'none';
+        }
+      });
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const timeVal = document.getElementById('filter-time').value;
+      const slotVal = document.getElementById('filter-slot').value;
+
+      const hasActiveFilter = q !== '' || timeVal !== '' || slotVal !== '' || activeStatusFilter !== 'all';
+      document.getElementById('btn-reset-filters').classList.toggle('hidden', !hasActiveFilter);
+
+      const filtered = SEATS.filter(seat => {
+        if (activeStatusFilter !== 'all' && seat.status !== activeStatusFilter) return false;
+        if (timeVal && !isSeatEmptyAtTime(seat, timeVal)) return false;
+        if (slotVal && isSlotOccupiedOnSeat(seat, slotVal)) return false;
+        if (q) {
+          const seatMatch = seat.id.toLowerCase().includes(q) || (seat.label && seat.label.toLowerCase().includes(q));
+          const studentMatch = seat.bookings.some(b =>
+            b.student.toLowerCase().includes(q) || b.phone.includes(q)
+          );
+          if (!seatMatch && !studentMatch) return false;
+        }
+        return true;
+      });
+
+      renderGrid(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('filter-time').value = '';
+      document.getElementById('filter-slot').value = '';
+      setStatusFilter('all');
+    }
+
+    function setRole(role) {
+      activeRole = role;
+      const isOwner = role === 'owner';
+      document.getElementById('role-badge').textContent = isOwner ? 'Owner' : 'Staff';
+      document.getElementById('btn-role-owner').className = isOwner
+        ? 'px-sm py-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer transition-colors duration-state-change'
+        : 'px-sm py-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm cursor-pointer transition-colors duration-state-change';
+      document.getElementById('btn-role-staff').className = !isOwner
+        ? 'px-sm py-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer transition-colors duration-state-change'
+        : 'px-sm py-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm cursor-pointer transition-colors duration-state-change';
+      document.getElementById('nav-payment-settings').classList.toggle('hidden', !isOwner);
+      document.getElementById('kpi-pending-card').classList.toggle('hidden', !isOwner);
+      document.getElementById('role-hint').textContent = isOwner
+        ? 'Full access: UPI settings, hidden logs & seat setup.'
+        : 'Staff view: Payment Settings & owner totals hidden.';
+    }
+
+    let toastTimer = null;
+    function openQuickActionToast(msg) {
+      const toast = document.getElementById('action-toast');
+      document.getElementById('action-toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // Initial render
+    applyFilters();
+    renderInspector();
+  </script>
+
+
+</body></html>

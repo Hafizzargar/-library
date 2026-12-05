@@ -1,0 +1,6 @@
+{
+  "name": "Study Library Seat Manager",
+  "description": "Seat allocation manager, daily time slot timeline inspector, student fee tracking, and stamped PDF receipt generator for study libraries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

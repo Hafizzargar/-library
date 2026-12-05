@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seat Map (Tablet) — Study Library Seat Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d664009e8e2911c0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-booked': '#14532D',
+        'status-booked-bg': '#DCFCE7',
+        'status-partly': '#713F12',
+        'status-partly-bg': '#FEF9C3',
+        'status-empty': '#374151',
+        'status-empty-bg': '#F3F4F6',
+        'status-expiring': '#9A3412',
+        'status-expiring-bg': '#FFEDD5',
+        'status-overdue': '#991B1B',
+        'status-overdue-bg': '#FEE2E2',
+        'light-primary': '#0D3721',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#264E36',
+        'light-on-primary-container': '#D6F5DF',
+        'light-secondary': '#8D4F00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEE2',
+        'light-on-secondary-container': '#6C3B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#F8FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F1',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E6',
+        'light-on-surface': '#191C1B',
+        'light-on-surface-variant': '#414942',
+        'light-outline': '#6E756F',
+        'light-outline-variant': '#C1C8C0',
+        'dark-primary': '#A5D1B1',
+        'dark-on-primary': '#0E3821',
+        'dark-primary-container': '#264E36',
+        'dark-on-primary-container': '#CEFCDA',
+        'dark-secondary': '#FFB877',
+        'dark-on-secondary': '#4B2700',
+        'dark-secondary-container': '#6C3B00',
+        'dark-on-secondary-container': '#FFDCC0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-surface': '#111413',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-on-surface': '#E1E3E0',
+        'dark-on-surface-variant': '#C1C8C0',
+        'dark-outline': '#8B938B',
+        'dark-outline-variant': '#414942',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Open Sans"', 'sans-serif'],
+        'label': ['"Open Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Open+Sans:wght@400;600&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Tablet Branded Top Bar + Nav -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-lg py-md flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg9Zqm7OR-6W2cka04uJsR3hU4AF_eO0dr2zZABI96vRo99wPXe_MylbFsZaBkvMXRsT-YxIriywS2_rqU4dl_aAuKu7-BH6f29EQjWrVAqgK2NhAWYVtj96-u4aHgo_L2UYqrjhU-ReTLWgStebytHXGnzO9Ky-YkGuZbEUVuDBdVCYAqHf2II0zeCAIvTqO1L0ROHiGPzTaexgdSn4CMd2EhJmBj8Fmrs20_r9jOnTfryGy0" alt="Sankalp Study Hall logo" class="w-10 h-10 rounded object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="a9b8bbbec1c355ba===../../images/library_logo.jpg">
+          <div>
+            <p class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Sankalp Study Hall</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">FC Road, Pune · +91 98200 11223</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="px-md py-xs rounded-full bg-status-booked-bg text-status-booked font-label text-label-sm" data-design-text-token="label-sm">Owner</span>
+          <button type="button" onclick="openToast(&#39;Student registration &amp; seat allocation flow ready&#39;)" class="inline-flex items-center gap-xs px-md py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">Allocate seat</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation" class="flex items-center gap-xs overflow-x-auto">
+        <a href="#seat-map" class="flex items-center gap-xs px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+          <span data-design-text-token="label-sm">Seat Map</span>
+        </a>
+        <a href="#students" class="flex items-center gap-xs px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+          <span data-design-text-token="label-sm">Students</span>
+        </a>
+        <a href="#slots" class="flex items-center gap-xs px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+          <span data-design-text-token="label-sm">Slots &amp; Seats</span>
+        </a>
+        <a href="#payments" class="flex items-center gap-xs px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+          <span data-design-text-token="label-sm">Payments</span>
+        </a>
+        <a href="#library-profile" class="flex items-center gap-xs px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-sm">Library Profile</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="flex-1 p-lg flex flex-col gap-lg">
+      <!-- 6 Summary Cards (3x2 grid on tablet) -->
+      <section aria-label="Seat summary metrics" class="grid grid-cols-3 gap-md">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total seats</span>
+          <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">24</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Occupied</span>
+          <p class="font-headline text-headline-lg text-status-booked tabular-nums" data-design-text-token="headline-lg">9</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Partly free</span>
+          <p class="font-headline text-headline-lg text-status-partly tabular-nums" data-design-text-token="headline-lg">7</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Empty</span>
+          <p class="font-headline text-headline-lg text-status-empty tabular-nums" data-design-text-token="headline-lg">3</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Expiring (7d)</span>
+          <p class="font-headline text-headline-lg text-status-expiring tabular-nums" data-design-text-token="headline-lg">3</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Pending money</span>
+          <p class="font-headline text-headline-lg text-status-overdue tabular-nums" data-design-text-token="headline-lg">₹4,600</p>
+        </article>
+      </section>
+
+      <!-- Filters -->
+      <section aria-label="Search and seat filters" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex flex-col gap-md">
+        <div class="grid grid-cols-3 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Search</span>
+            <input id="search-input" type="search" oninput="applyFilters()" placeholder="Name, phone, or S-04" class="w-full px-md py-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Empty at time</span>
+            <select id="filter-time" onchange="applyFilters()" class="w-full px-md py-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm">
+              <option value>Any time</option>
+              <option value="07:00">7:00 AM</option>
+              <option value="11:00">11:00 AM</option>
+              <option value="18:00">6:00 PM</option>
+              <option value="23:00">11:00 PM</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Empty for slot</span>
+            <select id="filter-slot" onchange="applyFilters()" class="w-full px-md py-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm">
+              <option value>All slots</option>
+              <option value="morning">Morning (6 AM–10 AM)</option>
+              <option value="day">Day (10 AM–5 PM)</option>
+              <option value="evening">Evening (5 PM–10 PM)</option>
+              <option value="fulltime">Full Time (6 AM–10 PM)</option>
+              <option value="night">Night (10 PM–5 AM)</option>
+            </select>
+          </label>
+        </div>
+        <div class="flex flex-wrap items-center gap-xs">
+          <button type="button" onclick="setStatus(&#39;all&#39;)" class="px-md py-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer"><span data-design-text-token="label-sm">All (24)</span></button>
+          <button type="button" onclick="setStatus(&#39;booked&#39;)" class="px-md py-xs rounded-full bg-status-booked-bg text-status-booked font-label text-label-sm cursor-pointer"><span data-design-text-token="label-sm">Booked</span></button>
+          <button type="button" onclick="setStatus(&#39;partly&#39;)" class="px-md py-xs rounded-full bg-status-partly-bg text-status-partly font-label text-label-sm cursor-pointer"><span data-design-text-token="label-sm">Partly</span></button>
+          <button type="button" onclick="setStatus(&#39;empty&#39;)" class="px-md py-xs rounded-full bg-status-empty-bg text-status-empty font-label text-label-sm cursor-pointer"><span data-design-text-token="label-sm">Empty</span></button>
+          <button type="button" onclick="setStatus(&#39;expiring&#39;)" class="px-md py-xs rounded-full bg-status-expiring-bg text-status-expiring font-label text-label-sm cursor-pointer"><span data-design-text-token="label-sm">Expiring 7d</span></button>
+          <button type="button" onclick="setStatus(&#39;overdue&#39;)" class="px-md py-xs rounded-full bg-status-overdue-bg text-status-overdue font-label text-label-sm cursor-pointer"><span data-design-text-token="label-sm">Overdue</span></button>
+        </div>
+      </section>
+
+      <!-- Seat Grid (4 columns on tablet) -->
+      <section aria-label="Seat grid" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Seat Map</h1>
+          <p id="grid-count" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Showing 24 of 24 seats</p>
+        </div>
+        <div id="seat-grid" class="grid grid-cols-4 gap-md"></div>
+      </section>
+
+      <!-- Selected Seat Timeline Inspector -->
+      <section aria-label="Selected seat timeline" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-lg flex flex-col gap-md">
+        <div id="inspector-content" class="flex flex-col gap-md"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed top-4 right-4 z-50 bg-light-primary text-light-on-primary px-md py-sm rounded-md shadow-sm font-body text-body-sm"></div>
+
+  <script>
+    const SEATS = [
+      { id: 'S-01', label: 'AC', status: 'booked', info: 'Full Time', bookings: [{ slot: 'Full Time (6 AM–10 PM)', student: 'Ananya Sharma', expiry: '14 Feb 2027', paid: true }] },
+      { id: 'S-02', label: 'AC', status: 'booked', info: 'Full Time', bookings: [{ slot: 'Full Time (6 AM–10 PM)', student: 'Rohan Deshmukh', expiry: '10 Oct 2027', paid: true }] },
+      { id: 'S-03', label: 'AC', status: 'expiring', info: 'Exp. 7d', bookings: [{ slot: 'Day (10 AM–5 PM)', student: 'Sneha Kulkarni', expiry: '09 Dec 2026', paid: true }] },
+      { id: 'S-04', label: 'Cabin', status: 'partly', info: '1/4 slots', bookings: [{ slot: 'Day (10 AM–5 PM)', student: 'Ravi Verma', expiry: '24 Dec 2026', paid: true }] },
+      { id: 'S-05', label: 'Cabin', status: 'overdue', info: 'Due ₹2,600', bookings: [{ slot: 'Full Time (6 AM–10 PM)', student: 'Arjun Malhotra', expiry: '02 Dec 2026', paid: false }] },
+      { id: 'S-06', label: 'Cabin', status: 'partly', info: '2/4 slots', bookings: [{ slot: 'Morning (6 AM–10 AM)', student: 'Divya Menon', expiry: '19 Jan 2027', paid: true }] },
+      { id: 'S-07', label: 'Window', status: 'booked', info: 'Full Time', bookings: [{ slot: 'Full Time (6 AM–10 PM)', student: 'Pooja Bansal', expiry: '15 Mar 2027', paid: true }] },
+      { id: 'S-08', label: 'Window', status: 'empty', info: 'Available', bookings: [] },
+      { id: 'S-09', label: 'AC', status: 'partly', info: '1/4 slots', bookings: [{ slot: 'Day (10 AM–5 PM)', student: 'Tanvi Saxena', expiry: '21 Dec 2026', paid: true }] },
+      { id: 'S-10', label: 'AC', status: 'booked', info: '3/4 slots', bookings: [{ slot: 'Morning + Day + Eve', student: 'Harsh & 2 others', expiry: '29 Dec 2026', paid: true }] },
+      { id: 'S-11', label: 'Cabin', status: 'expiring', info: 'Exp. 7d', bookings: [{ slot: 'Full Time (6 AM–10 PM)', student: 'Kavita Choudhary', expiry: '10 Dec 2026', paid: true }] },
+      { id: 'S-12', label: 'Cabin', status: 'overdue', info: 'Due ₹2,000', bookings: [{ slot: 'Day (10 AM–5 PM)', student: 'Deepak Mishra', expiry: '18 Dec 2026', paid: false }] }
+    ];
+    const STYLES = {
+      booked:   { bg: 'bg-status-booked-bg', text: 'text-status-booked', label: 'Fully booked' },
+      partly:   { bg: 'bg-status-partly-bg', text: 'text-status-partly', label: 'Partly booked' },
+      empty:    { bg: 'bg-status-empty-bg', text: 'text-status-empty', label: 'Empty' },
+      expiring: { bg: 'bg-status-expiring-bg', text: 'text-status-expiring', label: 'Expiring in 7d' },
+      overdue:  { bg: 'bg-status-overdue-bg', text: 'text-status-overdue', label: 'Expired / unpaid' }
+    };
+    let selectedId = 'S-04';
+    let statusFilter = 'all';
+
+    function setStatus(s) { statusFilter = s; applyFilters(); }
+    function applyFilters() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const list = SEATS.filter(s => {
+        if (statusFilter !== 'all' && s.status !== statusFilter) return false;
+        if (q && !s.id.toLowerCase().includes(q) && !s.bookings.some(b => b.student.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      document.getElementById('grid-count').textContent = `Showing ${list.length} of 24 seats`;
+      document.getElementById('seat-grid').innerHTML = list.map(s => {
+        const st = STYLES[s.status];
+        const ring = s.id === selectedId ? 'ring-2 ring-light-primary border-light-primary' : 'border-light-outline-variant';
+        return `<div role="button" tabindex="0" onclick="selectSeat('${s.id}')" data-component-id="seat-tile-${s.status}" data-component-type="card" data-component-variant="${s.status}" class="${st.bg} border ${ring} rounded p-md flex flex-col gap-xs cursor-pointer">
+          <div class="flex items-center justify-between gap-xs"><span class="font-mono text-mono-md ${st.text} tabular-nums" data-design-text-token="mono-md">${s.id}</span><span class="font-label text-label-sm ${st.text}" data-design-text-token="label-sm">${s.label}</span></div>
+          <p class="font-body text-body-sm ${st.text}" data-design-text-token="body-sm">${s.info}</p>
+        </div>`;
+      }).join('');
+    }
+    function selectSeat(id) { selectedId = id; applyFilters(); renderInspector(); }
+    function renderInspector() {
+      const s = SEATS.find(x => x.id === selectedId) || SEATS[0];
+      const st = STYLES[s.status];
+      const rows = s.bookings.length
+        ? s.bookings.map(b => `<div class="bg-light-surface-container-low border border-light-outline-variant rounded p-md flex items-center justify-between gap-md"><div><p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${b.student}</p><p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">${b.slot} · Exp ${b.expiry}</p></div><button type="button" onclick="openToast('Action opened for ${b.student}')" class="px-md py-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer"><span data-design-text-token="label-sm">${b.paid ? 'Renew' : 'Mark paid'}</span></button></div>`).join('')
+        : `<p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">All slots empty. Tap Allocate seat to assign a student.</p>`;
+      document.getElementById('inspector-content').innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-sm"><h2 class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">${s.id} · ${s.label}</h2><span class="px-md py-xs rounded-full ${st.bg} ${st.text} font-label text-label-sm" data-design-text-token="label-sm">${st.label}</span></div>
+          <button type="button" onclick="openToast('Allocate slot on ${s.id}')" class="px-md py-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer"><span data-design-text-token="label-sm">+ Allocate</span></button>
+        </div>
+        <div class="flex flex-col gap-sm">${rows}</div>`;
+    }
+    function openToast(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m; t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+    applyFilters(); renderInspector();
+  </script>
+
+
+</body></html>
